@@ -37,7 +37,7 @@
     "auto-changelog": "^2.7.0",
     "esbuild": "^0.28.1",
     "esbuild-sass-plugin": "^3.7.0",
-    "eslint-plugin-obsidianmd": "^0.4.2",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "happy-dom": "^21.0.4",
     "obsidian": "^1.14.4",
     "tslib": "^2.9.1",
