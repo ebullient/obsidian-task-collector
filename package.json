@@ -41,7 +41,7 @@
     "happy-dom": "^21.0.4",
     "obsidian": "^1.14.4",
     "tslib": "^2.9.1",
-    "vitest": "^5.0.1"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@codemirror/view": "6.38.6"
