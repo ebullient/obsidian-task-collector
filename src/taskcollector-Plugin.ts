@@ -249,9 +249,8 @@ export class TaskCollectorPlugin extends Plugin {
      * itself, so editor line numbers start one line later than the raw offset.
      */
     resolveActiveCanvasOffset(targetFile: TFile): number {
-        const canvasNodeEl = (
-            document.activeElement as HTMLElement | null
-        )?.closest(".canvas-node") as HTMLElement | null;
+        const canvasNodeEl =
+            activeDocument.activeElement?.closest(".canvas-node");
         if (!canvasNodeEl) {
             return 0;
         }
@@ -392,12 +391,12 @@ export class TaskCollectorPlugin extends Plugin {
     ) {
         this.restoreCursor(selection, editor);
         if (isInCanvas) {
-            setTimeout(() => this.restoreCursor(selection, editor), 250);
+            window.setTimeout(() => this.restoreCursor(selection, editor), 250);
         }
     }
 
     private isCursorInCanvas(): boolean {
-        return !!(document.activeElement as HTMLElement | null)?.closest(
+        return !!(activeDocument.activeElement as HTMLElement | null)?.closest(
             ".canvas-node",
         );
     }
@@ -723,9 +722,8 @@ export class TaskCollectorPlugin extends Plugin {
                     ): { line: number; canvasNode?: CanvasNode } => {
                         const base =
                             Number(lineStart) + Number(checkboxEl.dataset.line);
-                        const canvasNodeEl = startEl.closest(
-                            ".canvas-node",
-                        ) as HTMLElement | null;
+                        const canvasNodeEl =
+                            startEl.closest<HTMLElement>(".canvas-node");
                         const canvasNode = canvasNodeEl
                             ? this.findCanvasNode(canvasNodeEl)
                             : undefined;

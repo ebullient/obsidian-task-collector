@@ -10,8 +10,12 @@ import { Data } from "../src/taskcollector-Data";
 import { TaskCollector } from "../src/taskcollector-TaskCollector";
 
 vi.mock("obsidian", async () => ({
-    App: vi.fn().mockImplementation(),
-    moment: (await vi.importActual<typeof import("moment-obsidian")>("moment-obsidian")).default,
+    App: vi.fn(),
+    moment: (
+        await vi.importActual<typeof import("moment-obsidian")>(
+            "moment-obsidian",
+        )
+    ).default,
 }));
 
 let tc = new TaskCollector();
@@ -63,14 +67,23 @@ test("Match specified removal patterns", () => {
 });
 
 test("Match multiple string removal pattern (more complicated regex)", () => {
-    config.groups[COMPLETE_NAME].removeExpr = "((#(next|waiting|someday)|\\\{\\d{4}-\\d{2}-\\d{2}\\\})\\s*)+";
+    config.groups[COMPLETE_NAME].removeExpr =
+        "((#(next|waiting|someday)|\\\{\\d{4}-\\d{2}-\\d{2}\\\})\\s*)+";
     tc.init(config);
 
     expect("- [ ] something #next").toMatch(tc.cache.removeExpr[COMPLETE_NAME]);
-    expect("- [ ] something #waiting").toMatch(tc.cache.removeExpr[COMPLETE_NAME]);
-    expect("- [ ] something #someday").toMatch(tc.cache.removeExpr[COMPLETE_NAME]);
-    expect("- [ ] something {2025-10-25}").toMatch(tc.cache.removeExpr[COMPLETE_NAME]);
-    expect("- [ ] something #next {2025-10-25}").toMatch(tc.cache.removeExpr[COMPLETE_NAME]);
+    expect("- [ ] something #waiting").toMatch(
+        tc.cache.removeExpr[COMPLETE_NAME],
+    );
+    expect("- [ ] something #someday").toMatch(
+        tc.cache.removeExpr[COMPLETE_NAME],
+    );
+    expect("- [ ] something {2025-10-25}").toMatch(
+        tc.cache.removeExpr[COMPLETE_NAME],
+    );
+    expect("- [ ] something #next {2025-10-25}").toMatch(
+        tc.cache.removeExpr[COMPLETE_NAME],
+    );
 
     expect(tc.updateLineText("- [ ] something #next", "x")).toEqual(
         "- [x] something",
@@ -78,9 +91,9 @@ test("Match multiple string removal pattern (more complicated regex)", () => {
     expect(tc.updateLineText("- [ ] something {2025-10-25}", "x")).toEqual(
         "- [x] something",
     );
-    expect(tc.updateLineText("- [ ] something #next {2025-10-25}", "x")).toEqual(
-        "- [x] something",
-    );
+    expect(
+        tc.updateLineText("- [ ] something #next {2025-10-25}", "x"),
+    ).toEqual("- [x] something");
 });
 
 describe("Set an append date", () => {

@@ -1,5 +1,5 @@
 vi.mock("obsidian", () => ({
-    App: vi.fn().mockImplementation(),
+    App: vi.fn(),
     Modal: class {},
     PluginSettingTab: class {},
     Notice: vi.fn(),

@@ -22,14 +22,18 @@ const MANIFEST: PluginManifest = {
 };
 
 vi.mock("obsidian", async () => ({
-    App: vi.fn().mockImplementation(),
+    App: vi.fn(),
     Plugin: class {
         manifest = MANIFEST;
         saveData = () => Promise.resolve();
     },
-    PluginSettingTab: vi.fn().mockImplementation(),
-    Modal: vi.fn().mockImplementation(),
-    moment: (await vi.importActual<typeof import("moment-obsidian")>("moment-obsidian")).default,
+    PluginSettingTab: vi.fn(),
+    Modal: vi.fn(),
+    moment: (
+        await vi.importActual<typeof import("moment-obsidian")>(
+            "moment-obsidian",
+        )
+    ).default,
 }));
 
 const plugin = new TaskCollectorPlugin(new App(), MANIFEST);

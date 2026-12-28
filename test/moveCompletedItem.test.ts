@@ -9,8 +9,12 @@ import {
 import { TaskCollector } from "../src/taskcollector-TaskCollector";
 
 vi.mock("obsidian", async () => ({
-    App: vi.fn().mockImplementation(),
-    moment: (await vi.importActual<typeof import("moment-obsidian")>("moment-obsidian")).default,
+    App: vi.fn(),
+    moment: (
+        await vi.importActual<typeof import("moment-obsidian")>(
+            "moment-obsidian",
+        )
+    ).default,
 }));
 
 let tc = new TaskCollector();
